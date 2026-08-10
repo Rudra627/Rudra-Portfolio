@@ -1,16 +1,167 @@
-# React + Vite
+# SimpleShop
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+SimpleShop is a beginner-friendly e-commerce web application built using **React**, **JavaScript**, **React Router DOM**, and **Vite**. 
 
-Currently, two official plugins are available:
+Product data is dynamically fetched from the public [DummyJSON Products API](https://dummyjson.com) rather than being hardcoded into the application.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Home / Product Listing
+![Home Page](screenshots/home.png)
 
-## Expanding the Oxlint configuration
+### Search Results
+![Search Results](screenshots/search.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Category Filter
+![Category Filter](screenshots/category.png)
+
+### Product Details Page
+![Product Details](screenshots/product-details.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### Empty Cart State
+![Empty Cart](screenshots/empty-cart.png)
+
+---
+
+## Features
+
+- **Dynamic Product Fetching**: Loads products directly from the DummyJSON API.
+- **Product Listing**: Displays product images, titles, prices, and ratings in a clean grid.
+- **API Search**: Searches products by query using the DummyJSON search endpoint.
+- **Category Filtering**: Fetches category lists and filters products by selected category.
+- **Dynamic Routing**: Uses React Router for seamless navigation between catalog, product details (`/product/:id`), and shopping cart (`/cart`).
+- **Product Details View**: Displays main images, thumbnail gallery, brand, category, rating, stock, description, and purchase option.
+- **Functional Shopping Cart**: 
+  - Prevents duplicate entries by incrementing item quantity.
+  - Quantity controls (`+` / `-`) to adjust amounts.
+  - Automatic removal of items when quantity reaches 0 or when clicking `[Remove]`.
+  - Full cart reset using `[Clear Cart]`.
+  - Dynamic total calculation (`price × quantity`) formatted to two decimal places.
+  - Cart counter badge in the navigation bar.
+  - Cart persistence using browser `localStorage`.
+- **Loading & Error Handling**: User feedback during data fetching and try-again fallback options.
+- **Responsive Layout**: Adapts grid layout for desktop, tablet, and mobile views.
+
+---
+
+## API Integration
+
+This application integrates with the DummyJSON Products API using native `fetch()` calls:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /products` | Fetch the main product listing |
+| `GET /products/:id` | Fetch detailed information for a single product by ID |
+| `GET /products/search?q=QUERY` | Search products by keyword |
+| `GET /products/category-list` | Fetch available product categories |
+| `GET /products/category/:category` | Fetch products belonging to a specific category |
+
+---
+
+## Technologies Used
+
+- **React** (`^18.2.0`)
+- **JavaScript** (ES6+)
+- **Vite** (`^5.2.0`)
+- **React Router DOM** (`^6.22.3`)
+- **Vanilla CSS**
+- **Native Fetch API**
+- **DummyJSON API**
+
+---
+
+## Project Structure
+
+```text
+simple-shop/
+├── screenshots/
+│   ├── home.png
+│   ├── search.png
+│   ├── category.png
+│   ├── product-details.png
+│   ├── cart.png
+│   └── empty-cart.png
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── ProductCard.jsx
+│   │   └── CartItem.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── ProductDetails.jsx
+│   │   └── Cart.jsx
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## Routes
+
+| Route | Description |
+|---|---|
+| `/` | Home page displaying products, search bar, and category dropdown filter |
+| `/product/:id` | Individual product details page loaded dynamically via `useParams()` |
+| `/cart` | Shopping cart page displaying added items, total price, and quantity controls |
+
+---
+
+## Shopping Cart Implementation
+
+- **Adding Items**: Clicking **"Add to Cart"** checks if the item exists in the cart array. If it exists, its `quantity` increases by 1. Otherwise, a new cart item object `{ id, title, price, thumbnail, quantity: 1 }` is appended.
+- **Quantity Adjustments**: Users can click `+` or `-` to modify item quantity. If item quantity reaches 0, it is automatically removed.
+- **Removing & Clearing**: Individual items can be removed via the `[Remove]` button, or the entire cart reset via `[Clear Cart]`.
+- **Total Calculation**: The cart total is calculated dynamically on every render:
+  ```javascript
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+  ```
+- **Persistence**: Cart items are saved to browser `localStorage` under `simple_shop_cart` so state is preserved across page refreshes.
+
+---
+
+## Running the Project
+
+1. Install project dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+
+3. Open the URL printed in the terminal (default: `http://localhost:5173`) in your browser.
+
+---
+
+## Example API Request
+
+```javascript
+// Fetch products from DummyJSON
+fetch("https://dummyjson.com/products")
+  .then((response) => response.json())
+  .then((data) => console.log(data.products))
+  .catch((error) => console.error("Error loading products:", error));
+```
+
+---
+
+## Notes
+
+- All product data is fetched dynamically from the public DummyJSON API. No products are hardcoded.
+- This is a frontend demonstration app designed for learning React state, hooks, and routing.
+- No real payment processing or backend database is included.
